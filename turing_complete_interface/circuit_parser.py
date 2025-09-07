@@ -93,6 +93,19 @@ class CircuitWire:
     label: str
     positions: list[tuple[int, int]]
 
+    def __init__(self, id: int, is_bytes_or_kind: bool | str, color, label, positions):
+        if isinstance(is_bytes_or_kind, str):
+            self.kind = is_bytes_or_kind
+        elif is_bytes_or_kind:
+            self.kind = "ck_bytes"
+        else:
+            self.kind = "ck_bit"
+
+        self.id = id
+        self.color = color
+        self.label = label
+        self.positions = positions
+
     @property
     def is_byte(self):
         if self.kind == "ck_qword":

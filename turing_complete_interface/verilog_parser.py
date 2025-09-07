@@ -203,7 +203,7 @@ class Verilog2LogicNode(Interpreter):
     def assign_decl(self, target, source):
         target, target_bits = self.visit(target)
         source, source_bits = self.visit(source)
-        self.wires[target][0].append((source_bits, source, target_bits))
+        self.wires[target][0].append((source_bits, (None, source), target_bits))
 
 
 verilog_to_tc = json.load(Path(__file__).with_name("verilog_components.json").open())

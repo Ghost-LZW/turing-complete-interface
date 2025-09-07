@@ -42,5 +42,5 @@ if __name__ == '__main__':
 
         save_folder.mkdir(parents=True, exist_ok=True)
         save = save_folder / "circuit.data"
-        save.write_text(circuit.to_string())
+        save.write_bytes(circuit.to_bytes())
         print("Wrote to", save)

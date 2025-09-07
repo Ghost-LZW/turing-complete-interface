@@ -443,7 +443,7 @@ def view_circuit(circuit, node, space, output_handler: Callable[[pg.Surface], Wo
     screen = pg.display.set_mode((W, H), FLAGS)
     if output_handler is not None:
         output_handler = output_handler(screen)
-    font = pg.font.Font("turing_complete_interface/Px437_IBM_BIOS.ttf", FONT_SIZE)
+    font = pg.font.Font(f"{Path(__file__).parent.resolve()}/Px437_IBM_BIOS.ttf", FONT_SIZE)
     W, H = screen.get_size()
     view = CircuitView.centered(screen, space=space, scale_x=40, circuit=circuit)
 
